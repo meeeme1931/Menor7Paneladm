@@ -1,4 +1,5 @@
 import os
+import asyncio
 import sqlite3
 import secrets
 import string
@@ -520,6 +521,8 @@ def main():
         raise SystemExit("Configura BOT_TOKEN y ADMIN_IDS en las variables de entorno / .env.")
     start_keepalive_server()
     init_db()
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("saldo", ver_saldo_cmd))
