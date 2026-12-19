@@ -35,7 +35,7 @@ def start_keepalive_server():
     """Servidor HTTP mínimo para que Render y UptimeRobot mantengan vivo el servicio."""
     port = int(os.getenv("PORT", "10000"))
 
-        class HealthHandler(BaseHTTPRequestHandler):
+    class HealthHandler(BaseHTTPRequestHandler):
         def do_HEAD(self):
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
